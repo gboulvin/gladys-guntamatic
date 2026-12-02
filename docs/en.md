@@ -1,20 +1,26 @@
 # Guntamatic
 
-Chaudières biomasse
+Biomass boilers: read your Guntamatic boiler temperatures locally.
 
 ## Installation
 
 1. In Gladys, open **Integrations**, then the external integrations store.
 2. Search for **Guntamatic** and click **Install**.
-3. Wait for the container to start: the integration shows up in the list.
+3. Wait for the container to start.
 
 ## Configuration
 
-Open the **Configuration** tab of the integration and fill in the requested fields. Each field is explained on the screen. Save: the integration connects and shows its status.
+In the **Configuration** tab, enter the **IP address** of your boiler (its embedded web interface must be reachable from Gladys) and the refresh interval (one minute minimum). Use **Test the connection** to check. Everything is local: no account, no cloud.
 
 ## Usage
 
-The devices found by the integration show up in Gladys. You can add them to your dashboards and use them in your scenes.
+Temperature (°C) and level (%) sensors reported by the boiler appear in the Discovery tab: add them to your dashboards. They are read-only. Sensors differ by model and firmware; unfitted sensors (-20 or -9) are ignored, and other units are not exposed yet.
+
+## Scenes and dashboards
+
+**Triggers**: _Boiler unreachable_ and _Boiler reachable again_.  
+**Action**: _Refresh the boiler_ (outputs `reachable` and `sensors`).  
+**Widget**: _Boiler_ shows live temperatures, the connection state and a refresh button.
 
 ## Help
 

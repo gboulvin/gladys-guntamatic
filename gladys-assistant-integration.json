@@ -3,177 +3,240 @@
   "type": "device",
   "name": "Guntamatic",
   "description": {
-    "en": "Chaudières biomasse",
-    "fr": "Intégration Guntamatic pour Gladys Assistant.",
-    "de": "Guntamatic-Integration für Gladys Assistant.",
-    "es": "Integración de Guntamatic para Gladys Assistant."
+    "en": "Biomass boilers: read your Guntamatic boiler temperatures locally",
+    "fr": "Chaudières biomasse : lisez en local les températures de votre Guntamatic",
+    "de": "Biomassekessel: Temperaturen Ihres Guntamatic-Kessels lokal auslesen",
+    "es": "Calderas de biomasa: lee en local las temperaturas de tu Guntamatic"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-guntamatic:1.0.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-guntamatic/main/cover.png",
   "categories": ["climate"],
-  "transports": ["local", "cloud"],
+  "transports": ["local"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "Enter the IP address of your boiler on the home network. Everything stays local: no account, no cloud.",
+        "fr": "Saisissez l'adresse IP de votre chaudière sur le réseau local. Tout reste local : pas de compte, pas de cloud.",
+        "de": "Geben Sie die IP-Adresse Ihres Kessels im Heimnetz ein. Alles bleibt lokal: kein Konto, keine Cloud.",
+        "es": "Introduzca la dirección IP de su caldera en la red local. Todo es local: sin cuenta ni nube."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "url": "https://www.home-assistant.io/integrations/guntamatic/",
+          "label": {
+            "en": "Home Assistant documentation",
+            "fr": "Documentation Home Assistant",
+            "de": "Home-Assistant-Dokumentation",
+            "es": "Documentación de Home Assistant"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "key": "host",
+      "type": "string",
+      "label": {
+        "en": "Boiler address",
+        "fr": "Adresse de la chaudière",
+        "de": "Adresse des Kessels",
+        "es": "Dirección de la caldera"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
-    },
-    {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
       "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+        "en": "IP address or host name of the boiler.",
+        "fr": "Adresse IP ou nom d'hôte de la chaudière.",
+        "de": "IP-Adresse oder Hostname des Kessels.",
+        "es": "Dirección IP o nombre de host de la caldera."
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
-    },
-    {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
-      "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
+      "placeholder": {
+        "en": "e.g. 192.168.1.20",
+        "fr": "ex. 192.168.1.20",
+        "de": "z. B. 192.168.1.20",
+        "es": "p. ej. 192.168.1.20"
+      },
+      "required": true
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "How often the boiler is read, in seconds (one minute minimum).",
+        "fr": "Fréquence de lecture de la chaudière, en secondes (une minute minimum).",
+        "de": "Wie oft der Kessel ausgelesen wird, in Sekunden (mindestens eine Minute).",
+        "es": "Frecuencia de lectura de la caldera, en segundos (mínimo un minuto)."
       },
       "required": false,
-      "default": 300,
+      "default": 60,
       "min": 60,
       "max": 3600
     }
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
+      "key": "test_connection",
+      "label": {
+        "en": "Test the connection",
+        "fr": "Tester la connexion",
+        "de": "Verbindung testen",
+        "es": "Probar la conexión"
+      },
       "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "boiler_unreachable",
+      "label": {
+        "en": "Boiler unreachable",
+        "fr": "Chaudière injoignable",
+        "de": "Kessel nicht erreichbar",
+        "es": "Caldera inaccesible"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "The boiler stopped answering on the local network.",
+        "fr": "La chaudière ne répond plus sur le réseau local.",
+        "de": "Der Kessel antwortet im lokalen Netz nicht mehr.",
+        "es": "La caldera dejó de responder en la red local."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
-        },
-        {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
-          "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
-          ]
+          "label": {
+            "en": "Boiler",
+            "fr": "Chaudière",
+            "de": "Kessel",
+            "es": "Caldera"
+          }
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "host",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "Address",
+            "fr": "Adresse",
+            "de": "Adresse",
+            "es": "Dirección"
+          }
+        }
+      ]
+    },
+    {
+      "key": "boiler_reachable",
+      "label": {
+        "en": "Boiler reachable again",
+        "fr": "Chaudière de nouveau joignable",
+        "de": "Kessel wieder erreichbar",
+        "es": "Caldera accesible de nuevo"
+      },
+      "description": {
+        "en": "The boiler answers again after being unreachable.",
+        "fr": "La chaudière répond de nouveau après une coupure.",
+        "de": "Der Kessel antwortet nach einem Ausfall wieder.",
+        "es": "La caldera vuelve a responder tras una interrupción."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Boiler",
+            "fr": "Chaudière",
+            "de": "Kessel",
+            "es": "Caldera"
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "host",
+          "type": "string",
+          "label": {
+            "en": "Address",
+            "fr": "Adresse",
+            "de": "Adresse",
+            "es": "Dirección"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "refresh_boiler",
+      "label": {
+        "en": "Refresh the boiler",
+        "fr": "Rafraîchir la chaudière",
+        "de": "Kessel aktualisieren",
+        "es": "Actualizar la caldera"
       },
-      "timeout_seconds": 15,
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ],
+      "description": {
+        "en": "Read the boiler now instead of waiting for the next poll.",
+        "fr": "Lit la chaudière maintenant sans attendre la prochaine lecture.",
+        "de": "Liest den Kessel sofort aus, ohne auf die nächste Abfrage zu warten.",
+        "es": "Lee la caldera ahora sin esperar a la próxima lectura."
+      },
+      "timeout_seconds": 30,
       "outputs": [
         {
-          "key": "signalled",
+          "key": "reachable",
           "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "label": {
+            "en": "Boiler reachable",
+            "fr": "Chaudière joignable",
+            "de": "Kessel erreichbar",
+            "es": "Caldera accesible"
+          }
+        },
+        {
+          "key": "sensors",
+          "type": "number",
+          "label": {
+            "en": "Sensors read",
+            "fr": "Capteurs lus",
+            "de": "Gelesene Sensoren",
+            "es": "Sensores leídos"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "boiler_status",
+      "label": {
+        "en": "Boiler",
+        "fr": "Chaudière",
+        "de": "Kessel",
+        "es": "Caldera"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "Live boiler temperatures, connection state and a refresh button.",
+        "fr": "Températures en direct, état de la connexion et bouton de rafraîchissement.",
+        "de": "Live-Temperaturen, Verbindungsstatus und Aktualisieren-Schaltfläche.",
+        "es": "Temperaturas en directo, estado de la conexión y botón de actualización."
+      },
+      "icon": "thermometer",
+      "action_timeout_seconds": 30
     }
   ]
 }

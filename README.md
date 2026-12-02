@@ -1,6 +1,6 @@
 # Guntamatic
 
-Chaudières biomasse
+Chaudières biomasse : lecture locale des températures de la chaudière Guntamatic.
 
 _Intégration Guntamatic pour Gladys Assistant._
 

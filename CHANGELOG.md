@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-02
+
 ### Added
 
 - Guntamatic integration: local reading of the boiler's temperature and level sensors (`daqdesc.cgi` / `daqdata.cgi`), with a connection test button.
@@ -24,4 +26,5 @@ the notes of the version's GitHub Release.
 
 - Checked the SDK: `@gladysassistant/integration-sdk` is already at its latest version (0.16.1).
 
-[Unreleased]: https://github.com/gboulvin/gladys-guntamatic/commits/main
+[Unreleased]: https://github.com/gboulvin/gladys-guntamatic/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/gboulvin/gladys-guntamatic/releases/tag/v1.1.0

@@ -8,8 +8,8 @@
     "de": "Biomassekessel: Temperaturen Ihres Guntamatic-Kessels lokal auslesen",
     "es": "Calderas de biomasa: lee en local las temperaturas de tu Guntamatic"
   },
-  "version": "1.0.0",
-  "docker_image": "ghcr.io/gboulvin/gladys-guntamatic:1.0.0",
+  "version": "1.1.0",
+  "docker_image": "ghcr.io/gboulvin/gladys-guntamatic:1.1.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-guntamatic/main/cover.png",
   "categories": ["climate"],

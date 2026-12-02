@@ -12,6 +12,16 @@ the notes of the version's GitHub Release.
 
 ### Added
 
-- First version of the Guntamatic integration, created from the Gladys JavaScript template.
+- Guntamatic integration: local reading of the boiler's temperature and level sensors (`daqdesc.cgi` / `daqdata.cgi`), with a connection test button.
+- Scene triggers `boiler_unreachable` and `boiler_reachable`, scene action `refresh_boiler`, and the `boiler_status` dashboard widget.
+- Documentation and manifest texts in English, French, German and Spanish; new cover image.
+
+### Removed
+
+- The template's demo devices, weather example, scene entries and widget.
+
+### Changed
+
+- Checked the SDK: `@gladysassistant/integration-sdk` is already at its latest version (0.16.1).
 
 [Unreleased]: https://github.com/gboulvin/gladys-guntamatic/commits/main
